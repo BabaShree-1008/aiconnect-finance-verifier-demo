@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Connect Finance Verifier Demo</title><style>body{font-family:system-ui;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.55}code{background:#eee;padding:2px 5px}.card{border:1px solid #ddd;border-radius:14px;padding:20px}</style>
+<!-- Replace tpk_REPLACE_ME with a public TensorPass site key for your domain/localhost. -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" data-site-key="tpk_REPLACE_ME" defer></script></head>
+<body><h1>Finance answers, checked against the log</h1><p>A tiny AI Connect demo: the visitor's own AI answers, while every number must trace to a source-log entry. The included verifier flags invented or stale figures before a report is trusted.</p>
+<div class="card"><h2>Try asking</h2><p>“Revenue was $1.25m and cash was $9m — which claim is grounded?”</p><p>Source log: <code>revenue-q3 = 1250000</code>, <code>cash = 840000</code>.</p></div>
+<aiconnect-chat variant="popup" system="You are a finance assistant. Never invent numbers. For every figure, name its source-log id and say when a claim does not match the log."></aiconnect-chat>
+<script type="module">import {verifyReport} from './verifier.js'; console.table(verifyReport([{text:'Revenue $1.25m',sourceId:'revenue-q3',value:1250000},{text:'Cash $9m',sourceId:'cash',value:9000000}],[{id:'revenue-q3',value:1250000},{id:'cash',value:840000}]));</script>
+</body></html>
